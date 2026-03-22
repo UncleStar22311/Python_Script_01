@@ -1,0 +1,52 @@
+@echo off
+:echo %~0 本文件名 
+:echo %~1 第一个参数源路径
+:echo %~2 第二个参数目标路径
+:echo %~3 待拷贝文件格式
+
+echo #####LIB_ALL#当前路径：%~dp0 
+echo #####当前时间 %date:~0,4%/%date:~5,2%/%date:~8,2%  %time:~0,2%:%time:~3,2%:%time:~6,2%
+
+pause
+
+if not exist %~dp0\LIB_ALL_LOG.txt (
+echo  ##创建 LIB_ALL_LOG
+GOTO CreateLIB_ALL_LOG)  
+
+del  %~dp0\LIB_ALL_LOG.txt  /f/s/q/a
+:CreateLIB_ALL_LOG
+echo ##删除旧的LIB_ALL_LOG文本
+
+cd  LIB_ALL_LOG.txt
+set filename="LIB_ALL_LOG.txt"
+
+:echo ##Liang.zhixing@byd.com  ##4811177 > LIB_ALL_LOG.txt
+echo #####当前生成时间 #####  %date:~0,4%/%date:~5,2%/%date:~8,2%  %time:~0,2%:%time:~3,2%:%time:~6,2%  >> %filename%
+echo ## PROGECT: RWS_TC367>>%filename%
+echo ## AUTHOR: Liang.zhixing>>%filename%
+echo ## 调用%~0  >>%filename%
+
+if not exist %~dp0\RWSLIB_SourceCode (
+echo  ##当前路径无 RWSLIB_SourceCode  
+GOTO CreateFolder) 
+
+echo ##删除旧的RWSLIB_Mcal文件夹
+
+rd /s  /q  %~dp0\RWSLIB_SourceCode
+
+:CreateFolder
+echo  ##创建新的APP当前路径
+md %~dp0\RWSLIB_SourceCode
+
+echo *>>%filename%
+echo *>>%filename%
+::   调用的BAT文件     源路径                          目标路径  
+echo ############### APP ############# 开始调用 ######################################################## >>%filename%                               
+call FindFileType.bat  Asw\AswCommon                                  RWSLIB_SourceCode 
+
+
+echo *>>%filename%
+echo *>>%filename%
+echo ##拷贝.c文件夹 ################################# >>%filename%
+@echo ##拷贝.c文件夹
+echo ### PROGECT ####### 调用完成 ###### >>%filename%

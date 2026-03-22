@@ -1,0 +1,43 @@
+####当前生成时间##### 2023/02/25  16:11:16 
+##:PROGBCT: Sample  
+## AUTHOR: 星叔  
+#调用C:\Users\adm\Desktop\bat_lib\Main_Copy.bat 
+#删除旧的 SourceMirror 文件夹 
+* 
+* 
+######### App ###########开始调用############## 
+************************************** 
+## 调用FindFileType.bat 
+## 调用源路径Appcfg 
+## 调用目标路径SourceMirror 
+*
+## 调用BatFindFile.bat 
+#源文件格式*.c 复制位置 C:\Users\adm\Desktop\bat_lib\Appcfg  
+##目标文件格式*.c 粘贴位置 C:\Users\adm\Desktop\bat_lib\SourceMirror\Source  
+# 
+#设置文件类型  
+*.c###############################################   
+#待拷贝文件:123.c 
+#待拷贝文件:1234.c 
+#源路径找到不需要拷具的文件 1234.c  
+#待拷贝文件:12346.c 
+#待拷贝文件:135.c 
+#待拷贝文件:234.c 
+#源路径找到不需要拷具的文件 234.c  
+#待拷贝文件:245.c 
+#待拷贝文件:abc.c 
+$$$$该路径拷贝*.c数 2 未拷贝 *.c数 2  
+*
+## 调用BatFindFile.bat 
+#源文件格式*.h 复制位置 C:\Users\adm\Desktop\bat_lib\Appcfg  
+##目标文件格式*.h 粘贴位置 C:\Users\adm\Desktop\bat_lib\SourceMirror\include  
+# 
+#设置文件类型  
+*.h###############################################   
+#待拷贝文件:234.h 
+#源路径找到不需要拷具的文件 234.h  
+#待拷贝文件:345.h 
+#待拷贝文件:3458.h 
+$$$$该路径拷贝*.h数 1 未拷贝 *.h数 1  
+*
+##### PROGECT ###### 调用完成 ###### 

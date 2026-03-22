@@ -1,0 +1,63 @@
+::REM  打印当前路径
+@echo off
+:echo %~0 本文件名 
+:echo %~1 第一个参数源路径
+:echo %~2 第二个参数目标路径
+:echo %~3 待拷贝文件格式
+
+::设置打印Log的文本
+set filename="LIB_ALL_LOG.txt"
+::设置不用拷贝的文本
+set NoCopyFileName="ISNoCopyFileName.txt"
+
+echo ## 调用%~0  >>%filename%
+echo #>>%filename%
+
+:: 记录复制文件的数量
+set  /a IS_CopyNum=0
+:: 记录未复制文件的数量
+set  /a IS_NoCopyNum=0
+
+echo ## 源%~3复制位置 %~dp0%~1 >>%filename%
+echo ## 目标%~3粘贴位置 %~dp0%~2  >>%filename%
+echo # >>%filename%
+
+::设置文件入参位置
+Set GeneratePath="%~dp0%~1"
+Set DestnationPath="%~dp0%~2"
+set DestExt=%~3
+
+IF NOT EXIST %GeneratePath% (
+echo #GeneratePath %GeneratePath% is not find 
+echo #GeneratePath %GeneratePath% is not find  >>%filename%
+GOTO end )
+
+@echo ##%DestExt%############################################  
+
+@for  /f "delims=" %%j in ('dir  /b/a-d/s %GeneratePath%\%DestExt%') do (
+ 
+echo #待拷贝文件:%%~nxj  >>%filename%
+
+findstr /l "%%~nxj"  %NoCopyFileName%  1>nul   
+
+if errorlevel 1 (
+  echo #got one - %%~nxj not found
+@move %GeneratePath%\%%~nxj  %DestnationPath%\    
+::echo errorlevelxcopy %errorlevel% 1
+::没找到一个不需要拷贝的文件
+set  /a IS_CopyNum+=1
+) ELSE (
+  echo got zero -  found %%~nxj
+  echo #源路徑找到不需要拷貝的文件 %%~nxj      >>%filename% 
+::找到不需要拷贝的文件 
+ set  /a IS_NoCopyNum+=1 
+)
+)
+@echo #%DestExt%# IS_CopyNum is %IS_CopyNum%   #%DestExt%# IS_NoCopyNum is %IS_NoCopyNum%  
+echo $$$$该源路径拷贝%DestExt%数 %IS_CopyNum%    $$未拷贝%DestExt% 数 %IS_NoCopyNum%  >>%filename%
+echo *>>%filename%
+
+set  /a IS_CopyNum=0
+set  /a IS_NoCopyNum=0
+
+:end
